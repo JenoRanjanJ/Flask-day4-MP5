@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-3">Submit a Bug Report</h1>
+
+        {% if form.errors %}
+          <div class="alert alert-warning">
+            Please correct the errors below.
+          </div>
+        {% endif %}
+
+        <form method="post" novalidate>
+          {{ form.csrf_token }}
+
+          <div class="mb-3">
+            <label class="form-label">{{ form.name.label.text }}</label>
+            {{ form.name(class_="form-control" + (" is-invalid" if form.name.errors else ""), placeholder="Your name") }}
+            {% if form.name.errors %}
+              <div class="invalid-feedback">{{ form.name.errors[0] }}</div>
+            {% endif %}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">{{ form.email.label.text }}</label>
+            {{ form.email(class_="form-control" + (" is-invalid" if form.email.errors else ""), placeholder="you@example.com") }}
+            {% if form.email.errors %}
+              <div class="invalid-feedback">{{ form.email.errors[0] }}</div>
+            {% endif %}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">{{ form.description.label.text }}</label>
+            {{ form.description(class_="form-control" + (" is-invalid" if form.description.errors else ""), rows="4", placeholder="Describe the bug...") }}
+            {% if form.description.errors %}
+              <div class="invalid-feedback">{{ form.description.errors[0] }}</div>
+            {% endif %}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">{{ form.severity.label.text }}</label>
+            <div>
+              {% for subfield in form.severity %}
+                <div class="form-check form-check-inline">
+                  {{ subfield(class_="form-check-input") }}
+                  <label class="form-check-label">{{ subfield.label.text }}</label>
+                </div>
+              {% endfor %}
+            </div>
+            {% if form.severity.errors %}
+              <div class="text-danger small">{{ form.severity.errors[0] }}</div>
+            {% endif %}
+          </div>
+
+          <div class="d-grid">
+            {{ form.submit(class_="btn btn-primary btn-lg") }}
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
